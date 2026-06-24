@@ -3,7 +3,7 @@ const API_URL = "http://127.0.0.1:8000/autos/" //  URL de autos
 /* 1° GET Generico*/
 async function obtenerAutos() {
   try {
-    const respuesta = await fetch(API_URL);
+    const respuesta = await fetch(API_URL);/*interaacion con Api*/
     const datos = await respuesta.json();
 
     // Muestra los datos tal cual vienen de Python en la cajita negra
@@ -35,7 +35,7 @@ const formularioCrear = document.getElementById("form-crear");
 formularioCrear.addEventListener("submit", (e) => {
   e.preventDefault();
 
-  const datosFormulario = {
+  const datosFormulario = {                               /*creacion del objeto */
     id: parseInt(document.getElementById("id").value),
     marca: document.getElementById("marca").value,
     modelo: document.getElementById("modelo").value,
@@ -46,7 +46,7 @@ formularioCrear.addEventListener("submit", (e) => {
 });
 
 /* 3° PUT - EDITAR*/
-async function editarAuto(nuevoAuto, id) {
+async function editarAuto(nuevoAuto, id) {    /*Interaccion con la APi*/
   try {
     const respuesta = await fetch(`${API_URL}${id}/`, {
       method: "PUT",
@@ -63,7 +63,7 @@ async function editarAuto(nuevoAuto, id) {
   }
 }
 
-const formularioEditar = document.getElementById("form-editar");
+const formularioEditar = document.getElementById("form-editar"); /*Obtenemso info, generamos el objeto y llamamos a otra funcion*/
 formularioEditar.addEventListener("submit", (e) => {
   e.preventDefault();
 
@@ -140,15 +140,15 @@ function toggleFavorite(autoId) {
   const idStr = String(autoId);
 
   if (favs.includes(idStr)) {
-    favs = favs.filter(id => id !== idStr); // Si ya estaba, lo saca
+    favs = favs.filter(id => id !== idStr); /* Si ya estaba en fav, lo saca*/
     alert(`ID ${idStr} quitado de favoritos.`);
   } else {
-    favs.push(idStr); // Si no estaba, lo agrega
+    favs.push(idStr); /* Si no estaba en fav, lo agrega*/
     alert(`ID ${idStr} guardado en favoritos.`);
   }
 
   localStorage.setItem('autos_favs', JSON.stringify(favs));
-  mostrarFavoritosEnPantalla(); // Actualiza la cajita roja en el HTML
+  mostrarFavoritosEnPantalla(); // Actualiza la cajita mostrador
 }
 
 // 3. Función intermedia limpia para el botón (Evita código raro en el HTML)
